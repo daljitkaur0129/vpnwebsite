@@ -31,6 +31,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  main { overflow-x: clip; }
   body { background: var(--page); color: var(--body); transition: background .3s, color .3s; }
   h1, h2, h3, h4 { color: var(--head); text-wrap: balance; }
   button, a, input, summary { cursor: pointer; }
