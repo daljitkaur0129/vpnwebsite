@@ -23,5 +23,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/server/:file*",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
