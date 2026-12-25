@@ -12,7 +12,9 @@ const schema = [
 ]
 async function open() {
   if (!query) {
-    const url = process.env.DATABASE_URL || process.env.POSTGRES_URL
+    // Vercel can add a prefix to the name, e.g. VPN_DB_DATABASE_URL
+    const env = process.env, find = (end) => env[Object.keys(env).find((k) => k.endsWith('_' + end) && /^postgres(ql)?:/.test(env[k]))]
+    const url = env.DATABASE_URL || env.POSTGRES_URL || find('DATABASE_URL') || find('POSTGRES_URL')
     if (!url) throw Object.assign(new Error('No database is connected'), { status: 503 })
     const { default: pg } = await import('pg')
     const pool = new pg.Pool({ connectionString: url, max: 3 })
