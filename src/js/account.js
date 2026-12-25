@@ -23,6 +23,7 @@ export async function openAccount(mode, plan) {
       <form>${up ? input('name', 'Name', 'text', 'name', 'maxlength="60"') : ''}${input('email', 'Email', 'email', 'email')}
       ${input('password', up ? 'Password, at least 8 characters' : 'Password', 'password', up ? 'new-password' : 'current-password', up ? 'minlength="8" maxlength="200"' : '')}
       <p role="alert" class="text-head mb-3"></p><button class="btn w-full">${up ? 'Create account' : 'Sign in'}</button></form>
+      ${up ? '<p class="text-sm mt-3">The site owner can see your name, email, plan and sign-in times. Your password is never visible to anyone.</p>' : ''}
       <p class="mt-4">${up ? 'Already have an account?' : 'New here?'} <button type="button" id="swap" class="text-head underline underline-offset-4">${up ? 'Sign in' : 'Create an account'}</button></p>`
     $('#swap').onclick = () => openAccount(up ? 'in' : 'up', plan)
     body.querySelector('form').onsubmit = async (e) => {

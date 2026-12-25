@@ -15,15 +15,15 @@
   <header class="bg-page/90 backdrop-blur border-b border-line fixed inset-x-0 top-0 z-50">
     <nav class="wrap py-4 flex items-center justify-between gap-4" aria-label="Main">
       <a href="#home" class="flex items-center gap-2 text-2xl text-head "><img src="assets/images/logo.png" alt="" class="h-8"><span>Lasles<b>VPN</b></span></a>
-      <ul id="menu" class="flex max-md:hidden max-md:absolute max-md:top-full max-md:inset-x-0 max-md:flex-col max-md:bg-page max-md:border-b max-md:border-line max-md:p-5 md:gap-8 text-head"><li><a href="#features" class="block py-2 hover:text-primary-500">Features</a></li><li><a href="#locations" class="block py-2 hover:text-primary-500">Locations</a></li><li><a href="#pricing" class="block py-2 hover:text-primary-500">Pricing</a></li><li><a href="#testimonials" class="block py-2 hover:text-primary-500">Testimonials</a></li><li><a href="#help" class="block py-2 hover:text-primary-500">Help</a></li>
-        <li class="md:hidden signed-out"><button data-open="in" class="py-2">Sign In</button></li><li class="md:hidden signed-in" hidden><a href="dashboard.html" class="block py-2">Dashboard</a></li></ul>
+      <ul id="menu" class="flex max-lg:hidden max-lg:absolute max-lg:top-full max-lg:inset-x-0 max-lg:flex-col max-lg:bg-page max-lg:border-b max-lg:border-line max-lg:p-5 lg:gap-8 text-head"><li><a href="#features" class="block py-2 hover:text-primary-500">Features</a></li><li><a href="#locations" class="block py-2 hover:text-primary-500">Locations</a></li><li><a href="#pricing" class="block py-2 hover:text-primary-500">Pricing</a></li><li><a href="#testimonials" class="block py-2 hover:text-primary-500">Testimonials</a></li><li><a href="#help" class="block py-2 hover:text-primary-500">Help</a></li>
+        <li class="lg:hidden signed-out"><button data-open="in" class="py-2">Sign In</button></li><li class="lg:hidden signed-in" hidden><a href="dashboard.html" class="block py-2">Dashboard</a></li></ul>
       <div class="flex items-center gap-3">
         <button id="theme" class="size-10 grid place-items-center rounded-full border border-line text-head" aria-label="Dark mode" aria-pressed="false">
           <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
         <button data-open="in" class="signed-out max-lg:hidden text-head font-medium px-2">Sign In</button>
         <button data-open="up" class="signed-out btn-line max-sm:hidden !px-7 whitespace-nowrap">Sign Up</button>
         <a href="dashboard.html" class="signed-in btn-line !px-6 whitespace-nowrap max-sm:hidden" hidden>Dashboard</a>
-        <button id="menu-btn" class="md:hidden size-10 grid place-items-center text-head" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <button id="menu-btn" class="lg:hidden size-10 grid place-items-center text-head" aria-label="Menu" aria-expanded="false" aria-controls="menu">
           <svg viewBox="0 0 24 24" class="size-6" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </nav>
@@ -89,7 +89,7 @@
       <div class="mt-20 text-center">
         <h3 class="text-2xl font-medium mb-2">Use the apps you love, anywhere</h3>
         <p class="mb-8">Streaming, shopping, chat and music over a private connection.</p>
-        <ul class="flex flex-wrap justify-center gap-4"><li class="app-tile" data-aos style="--d:0ms"><img src="assets/images/netflix-dark.png" alt="Netflix" style="height:28px"></li><li class="app-tile" data-aos style="--d:80ms"><img src="assets/images/reddit-dark.png" alt="Reddit" style="height:30px"></li><li class="app-tile" data-aos style="--d:160ms"><img src="assets/images/amazon-dark.png" alt="Amazon" style="height:34px"></li><li class="app-tile" data-aos style="--d:240ms"><img src="assets/images/discord-dark.png" alt="Discord" style="height:34px"></li><li class="app-tile" data-aos style="--d:320ms"><img src="assets/images/spotify-dark.png" alt="Spotify" style="height:36px"></li></ul>
+        <div class="app-line"><ul><li class="app-tile"><img src="assets/images/netflix-dark.png" alt="Netflix" style="height:28px"></li><li class="app-tile"><img src="assets/images/reddit-dark.png" alt="Reddit" style="height:30px"></li><li class="app-tile"><img src="assets/images/amazon-dark.png" alt="Amazon" style="height:34px"></li><li class="app-tile"><img src="assets/images/discord-dark.png" alt="Discord" style="height:34px"></li><li class="app-tile"><img src="assets/images/spotify-dark.png" alt="Spotify" style="height:36px"></li><li class="app-tile again" aria-hidden="true"><img src="assets/images/netflix-dark.png" alt="" style="height:28px"></li><li class="app-tile again" aria-hidden="true"><img src="assets/images/reddit-dark.png" alt="" style="height:30px"></li><li class="app-tile again" aria-hidden="true"><img src="assets/images/amazon-dark.png" alt="" style="height:34px"></li><li class="app-tile again" aria-hidden="true"><img src="assets/images/discord-dark.png" alt="" style="height:34px"></li><li class="app-tile again" aria-hidden="true"><img src="assets/images/spotify-dark.png" alt="" style="height:36px"></li></ul></div>
         <p class="text-sm mt-5">App names and logos belong to their owners. They are not partners of this project.</p>
       </div>
     </div>
@@ -138,52 +138,40 @@
         <textarea id="msg" class="field h-32 resize-none" maxlength="140">Meet me at the station at 6</textarea>
         <label class="flex items-center justify-between gap-4 mt-4 text-head cursor-pointer">VPN protection<input id="protect" type="checkbox" class="switch" checked></label></div>
       <div class="border border-line bg-soft rounded-2xl p-6"><h3 class="font-medium mb-3">Others on the Wi-Fi see</h3><p id="wire" class="font-mono text-sm break-all leading-relaxed min-h-32"></p><p id="wire-note" class="mt-4 text-head"></p></div>
-      <div class="border border-line bg-panel rounded-2xl p-6"><h3 class="font-medium mb-3">The VPN server opens</h3><p id="opened" class="text-head break-words min-h-32"></p><button id="rekey" class="btn-line !px-6 mt-4">Use a new key</button></div>
+      <div class="border border-line bg-panel rounded-2xl p-6"><h3 class="font-medium mb-3">The VPN server opens</h3><p id="opened" class="text-head break-words min-h-32"></p><p class="mt-4 text-head">Opened with the secret key</p></div>
     </div>
   </section>
 
   <!-- Pricing -->
-  <section class="bg-soft py-24 overflow-hidden" id="pricing"><div class="wrap">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl sm:text-4xl font-medium mb-4">Choose Your Plan</h2>
-      <p class="mb-8">Let's choose the package that is best for you and explore it happily and cheerfully.</p>
+  <section class="bg-soft py-20" id="pricing"><div class="wrap">
+    <div class="text-center mb-9">
+      <h2 class="text-3xl sm:text-4xl font-medium mb-3">Choose Your Plan</h2>
+      <p class="mb-6">Every plan has unlimited bandwidth, encryption and no traffic logs.</p>
       <fieldset class="bill relative inline-grid grid-cols-2 bg-panel border border-line rounded-full p-1"><legend class="sr-only">Billing period</legend>
         <label><input type="radio" name="billing" value="monthly" class="sr-only" checked>Monthly</label>
         <label><input type="radio" name="billing" value="yearly" class="sr-only">Yearly, save 20%</label>
       </fieldset>
     </div>
-    <div class="max-w-xl mx-auto mb-14 bg-panel border border-line rounded-2xl px-6 py-5">
-      <label for="need" class="flex justify-between gap-4 text-head mb-3"><span>How many devices do you use?</span><b id="need-text" class="tabular-nums">4</b></label>
-      <input id="need" type="range" min="1" max="10" value="4" class="w-full accent-primary-600"><p id="need-plan" role="status" class="mt-2"></p>
-    </div>
-    <div class="grid md:grid-cols-3 max-w-6xl mx-auto gap-7 items-center max-md:gap-10" id="plans">
-      <article class="plan " data-name="Free" data-aos>
-        <span class="fit" hidden>Fits you</span>
-        <div class="plan-box"><img src="assets/images/box.png" alt=""></div>
-        <h3 class="text-2xl font-medium mb-1 ">Free</h3><p class="mb-5">To try it out</p>
-        <p class="mb-6"><span class="flex items-end justify-center gap-1 text-head"><b class="text-5xl font-medium">$0</b><span class="pb-1">forever</span></span><small class="block mt-2 text-sm">No card needed</small></p>
-        <button class="btn-line !rounded-xl !py-3 w-full mb-7" data-choose="Free">Choose Free</button>
-        <ul class="tick space-y-3 text-left w-full"><li>2 devices</li><li>5 nearest locations</li><li>Unlimited Bandwidth</li><li>Encrypted Connection</li><li>No Traffic Logs</li></ul>
+    <div class="plans" id="plans" data-aos>
+      <article class="plan " data-name="Free">
+        <div class="plan-top"><img src="assets/images/box.png" alt="" class="plan-box"><div><h3>Free</h3><p>To try it out</p></div></div>
+        <p class="price"><b>$0</b><span>/month</span><small>Free forever</small></p>
+        <ul><li>2 devices</li><li>5 nearest locations</li></ul>
+        <button class="btn-line !rounded-xl w-full !py-2.5" data-choose="Free">Choose Free</button>
       </article>
-      <article class="plan plan-best" data-name="Standard" data-aos>
-        <span class="fit" hidden>Fits you</span>
-        <div class="plan-box"><img src="assets/images/box.png" alt=""></div>
-        <h3 class="text-2xl font-medium mb-1 !text-white">Standard</h3><p class="mb-5">For everyday use</p>
-        <p data-month="9.99" class="mb-6"><span class="flex items-end justify-center gap-1 text-white"><b class="text-5xl font-medium tabular-nums">$9.99</b><span class="pb-1">/month</span></span><small class="block mt-2 text-sm">Billed every month</small></p>
-        <button class="btn !bg-white !text-[#0b132a] hover:!bg-[#ffe3e3] w-full mb-7" data-choose="Standard">Choose Standard</button>
-        <ul class="tick space-y-3 text-left w-full"><li>5 devices</li><li>All 30 locations, Connect Anywhere</li><li>Unlimited Bandwidth</li><li>Encrypted Connection</li><li>No Traffic Logs</li></ul>
+      <article class="plan plan-best" data-name="Standard">
+        <div class="plan-top"><img src="assets/images/box.png" alt="" class="plan-box"><div><h3>Standard</h3><p>For everyday use</p></div><span class="fit">Best value</span></div>
+        <p data-month="9.99" class="price"><b>$9.99</b><span>/month</span><small>Billed every month</small></p>
+        <ul><li>5 devices</li><li>All 30 locations</li></ul>
+        <button class="btn w-full !py-2.5" data-choose="Standard">Choose Standard</button>
       </article>
-      <article class="plan " data-name="Premium" data-aos>
-        <span class="fit" hidden>Fits you</span>
-        <div class="plan-box"><img src="assets/images/box.png" alt=""></div>
-        <h3 class="text-2xl font-medium mb-1 ">Premium</h3><p class="mb-5">For the whole family</p>
-        <p data-month="19.99" class="mb-6"><span class="flex items-end justify-center gap-1 text-head"><b class="text-5xl font-medium tabular-nums">$19.99</b><span class="pb-1">/month</span></span><small class="block mt-2 text-sm">Billed every month</small></p>
-        <button class="btn-line !rounded-xl !py-3 w-full mb-7" data-choose="Premium">Choose Premium</button>
-        <ul class="tick space-y-3 text-left w-full"><li>10 devices</li><li>All 30 locations, Connect Anywhere</li><li>Get New Features first</li><li>Unlimited Bandwidth</li><li>Encrypted Connection</li><li>No Traffic Logs</li></ul>
+      <article class="plan " data-name="Premium">
+        <div class="plan-top"><img src="assets/images/box.png" alt="" class="plan-box"><div><h3>Premium</h3><p>For the family</p></div></div>
+        <p data-month="19.99" class="price"><b>$19.99</b><span>/month</span><small>Billed every month</small></p>
+        <ul><li>10 devices</li><li>All 30 locations</li><li>New features first</li></ul>
+        <button class="btn-line !rounded-xl w-full !py-2.5" data-choose="Premium">Choose Premium</button>
       </article>
     </div>
-    <details class="max-w-4xl mx-auto mt-14 border border-line bg-panel rounded-2xl px-6 py-4"><summary class="flex justify-between gap-4 list-none text-lg font-medium text-head">Compare every detail<span class="text-primary-500 transition text-2xl leading-none" aria-hidden="true">+</span></summary>
-      <div class="overflow-x-auto"><table class="w-full mt-4 min-w-[420px]"><thead class="text-head"><tr><td></td><th class="font-medium py-2">Free</th><th class="font-medium">Standard</th><th class="font-medium">Premium</th></tr></thead><tbody class="divide-y divide-line"><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Devices at once</th><td class="py-3 px-2 text-center text-head">2</td><td class="py-3 px-2 text-center text-head">5</td><td class="py-3 px-2 text-center text-head">10</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Locations</th><td class="py-3 px-2 text-center text-head">5</td><td class="py-3 px-2 text-center text-head">30</td><td class="py-3 px-2 text-center text-head">30</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Unlimited bandwidth</th><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Encrypted connection</th><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">No traffic logs</th><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">New features first</th><td class="py-3 px-2 text-center text-head">No</td><td class="py-3 px-2 text-center text-head">No</td><td class="py-3 px-2 text-center text-head">Yes</td></tr></tbody></table></div></details>
   </div></section>
 
   <!-- Testimonials -->

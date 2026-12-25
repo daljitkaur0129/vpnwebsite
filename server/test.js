@@ -58,6 +58,32 @@ test('subscribe twice keeps one row, and guessing is limited', async () => {
 test('the speed test file has the right size', async () => {
   const r = await fetch(base + '/api/speed'); assert.equal(r.headers.get('content-type'), 'application/octet-stream'); assert.equal((await r.arrayBuffer()).byteLength, 3_000_000)
 })
+test('admin panel: closed without the password, complete with it', async () => {
+  const mine = jar, saved = process.env.ADMIN_PASSWORD
+  delete process.env.ADMIN_PASSWORD
+  assert.equal((await call('POST', 'admin/login', { password: '' })).status, 503)
+  process.env.ADMIN_PASSWORD = 'a long admin secret'
+  // a normal signed-in user must not get in
+  for (const [m, r] of [['GET', 'overview'], ['GET', 'users'], ['GET', 'user?id=x'], ['GET', 'logins'], ['GET', 'subscribers'], ['PUT', 'user'], ['DELETE', 'user']]) assert.equal((await call(m, 'admin/' + r, {})).status, 401, r)
+  assert.equal((await call('POST', 'admin/login', { password: 'wrong' })).status, 401)
+  const l = await call('POST', 'admin/login', { password: 'a long admin secret' }); assert.match(l.cookie, /lasles_admin=.*HttpOnly; SameSite=Strict/)
+  const boss = jar
+  const o = await call('GET', 'admin/overview'); assert.equal(o.totals.users, 1); assert.equal(o.plans.Premium, 1); assert.equal(o.days.length, 14); assert.equal(o.days.at(-1).n, 1)
+  const list = await call('GET', 'admin/users?q=ASHA'); assert.equal(list.total, 1); assert.ok(!JSON.stringify(list).includes('pass')); assert.equal((await call('GET', 'admin/users?q=%25')).total, 0)
+  await sql(`update users set name = 'Asha_K'`); assert.equal((await call('GET', 'admin/users?q=a_k')).total, 1); assert.equal((await call('GET', 'admin/users?q=ash__k')).total, 0)
+  const id = list.rows[0].id
+  const logs = await call('GET', 'admin/logins'); assert.ok(logs.rows.some((r) => r.kind === 'signup') && logs.rows.some((r) => r.kind === 'failed') && logs.rows.some((r) => r.kind === 'login'))
+  assert.equal((await call('GET', 'admin/user?id=' + id)).logins.length > 0, true)
+  assert.equal((await call('GET', "admin/user?id=' or 1=1")).status, 400)
+  await call('PUT', 'admin/user', { id, blocked: true })
+  jar = mine; assert.equal((await call('GET', 'me')).user, null, 'blocking signs the user out')
+  await sql('delete from attempts'); assert.equal((await call('POST', 'login', asha)).status, 403)
+  jar = boss; await call('PUT', 'admin/user', { id, blocked: false, plan: 'Free' })
+  assert.equal((await call('GET', 'admin/user?id=' + id)).user.devices, 2)
+  process.env.ADMIN_PASSWORD = 'another long secret'; assert.equal((await call('GET', 'admin/overview')).status, 401, 'a new password signs admins out')
+  jar = ''; assert.equal((await call('POST', 'login', asha)).status, 200)
+  if (saved) process.env.ADMIN_PASSWORD = saved
+})
 test('server files are not served, and an account can be deleted', async () => {
   for (const p of ['/server/app.js', '/.env', '/package.json', '/src/..%2fserver/app.js', '/src/%2e%2e/.env']) assert.equal((await fetch(base + p)).status, 404, p)
   assert.equal((await call('DELETE', 'me', { password: 'bad' })).status, 401)

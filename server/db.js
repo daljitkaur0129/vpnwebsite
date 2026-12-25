@@ -8,6 +8,11 @@ const schema = [
   `create table if not exists sessions (token text primary key, user_id uuid not null references users(id) on delete cascade, expires timestamptz not null)`,
   `create table if not exists subscribers (email text primary key, created timestamptz not null default now())`,
   `create table if not exists attempts (key text not null, at timestamptz not null default now())`,
+  `alter table users add column if not exists blocked boolean not null default false`,
+  `create table if not exists logins (id bigserial primary key, user_id uuid not null references users(id) on delete cascade, kind text not null, device text not null, at timestamptz not null default now())`,
+  `create index if not exists logins_at on logins (at desc)`,
+  `create index if not exists logins_user on logins (user_id, at desc)`,
+  `create table if not exists admin_sessions (token text primary key, pass text not null, expires timestamptz not null)`,
   `create index if not exists attempts_key on attempts (key, at)`,
 ]
 async function open() {

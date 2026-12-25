@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+  <title>Admin | LaslesVPN</title>
+  <link rel="icon" href="assets/images/logo.png"><link href="./src/output.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-soft min-h-screen">
+  <main id="gate" class="min-h-screen grid place-items-center p-5" hidden></main>
+
+  <div id="panel" class="lg:grid lg:grid-cols-[230px_1fr]" hidden>
+    <aside class="bg-panel border-b lg:border-b-0 lg:border-r border-line lg:h-screen lg:sticky top-0 p-5 flex flex-col gap-5 min-w-0">
+      <div class="flex items-center justify-between"><a href="index.html" class="flex items-center gap-2 text-xl text-head"><img src="assets/images/logo.png" alt="" class="h-7"><span>Lasles<b>VPN</b></span></a>
+        <button id="theme" class="size-9 grid place-items-center rounded-full border border-line text-head" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button></div>
+      <nav aria-label="Admin"><ul class="side flex lg:flex-col gap-1 overflow-x-auto"><li><a href="#overview" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Overview</a></li><li><a href="#users" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Users</a></li><li><a href="#logins" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Sign-ins</a></li><li><a href="#subscribers" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Subscribers</a></li></ul></nav>
+      <button id="out" class="btn-line !px-6 lg:mt-auto">Sign out</button>
+    </aside>
+    <main class="p-5 sm:p-8 min-w-0 max-w-[1240px] w-full">
+      <p id="sample" hidden class="mb-6 rounded-2xl border border-primary-500 bg-panel p-4 text-head"><b class="font-medium">Preview.</b> These people are made up. On the live website you sign in and see your real users.</p>
+      <section data-view="overview"><h1 class="text-3xl font-medium mb-6">Overview</h1>
+        <dl id="tiles" class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6"></dl>
+        <div class="grid lg:grid-cols-[1.6fr_1fr] gap-6"><div class="bg-panel border border-line rounded-2xl p-6"><h2 class="text-lg font-medium mb-4">New accounts, last 14 days</h2><div id="chart" class="relative"></div></div>
+          <div class="bg-panel border border-line rounded-2xl p-6"><h2 class="text-lg font-medium mb-5">Users on each plan</h2><dl id="mix" class="space-y-5"></dl></div></div>
+        <div class="bg-panel border border-line rounded-2xl p-6 mt-6"><div class="flex justify-between gap-3 mb-2"><h2 class="text-lg font-medium">Latest sign-ins</h2><a href="#logins" class="text-head underline underline-offset-4">See all</a></div><ul id="latest" class="divide-y divide-line"></ul></div></section>
+      <section data-view="users" hidden><h1 class="text-3xl font-medium mb-6">Users</h1>
+        <div class="flex flex-wrap gap-3 mb-5"><input id="q" type="search" class="field sm:!w-80" placeholder="Search a name or email" aria-label="Search a name or email"><button id="csv" class="btn-line !rounded-xl">Download CSV</button></div>
+        <div class="bg-panel border border-line rounded-2xl p-6"><div class="overflow-x-auto"><table class="w-full text-left"><thead class="text-head"><tr><th class="py-2 pr-4 font-medium whitespace-nowrap">Name</th><th class="py-2 pr-4 font-medium whitespace-nowrap">Plan</th><th class="py-2 pr-4 font-medium whitespace-nowrap">Status</th><th class="py-2 pr-4 font-medium whitespace-nowrap">Joined</th><th class="py-2 pr-4 font-medium whitespace-nowrap">Last sign-in</th><th class="py-2 pr-4 font-medium whitespace-nowrap"></th></tr></thead><tbody id="users-rows" class="divide-y divide-line"></tbody></table></div><div id="users-pager" class="flex items-center justify-between gap-3 pt-4"></div></div></section>
+      <section data-view="logins" hidden><h1 class="text-3xl font-medium mb-2">Sign-ins</h1><p class="mb-6">Kept for 90 days.</p>
+        <div class="bg-panel border border-line rounded-2xl p-6"><div class="overflow-x-auto"><table class="w-full text-left"><thead class="text-head"><tr><th class="py-2 pr-4 font-medium whitespace-nowrap">Who</th><th class="py-2 pr-4 font-medium whitespace-nowrap">What happened</th><th class="py-2 pr-4 font-medium whitespace-nowrap">Device</th><th class="py-2 pr-4 font-medium whitespace-nowrap">When</th></tr></thead><tbody id="logins-rows" class="divide-y divide-line"></tbody></table></div><div id="logins-pager" class="flex items-center justify-between gap-3 pt-4"></div></div></section>
+      <section data-view="subscribers" hidden><h1 class="text-3xl font-medium mb-6">Newsletter subscribers</h1>
+        <div class="bg-panel border border-line rounded-2xl p-6 max-w-3xl"><div class="overflow-x-auto"><table class="w-full text-left"><thead class="text-head"><tr><th class="py-2 pr-4 font-medium whitespace-nowrap">Email</th><th class="py-2 pr-4 font-medium whitespace-nowrap">Joined</th></tr></thead><tbody id="subscribers-rows" class="divide-y divide-line"></tbody></table></div><div id="subscribers-pager" class="flex items-center justify-between gap-3 pt-4"></div></div></section>
+    </main>
+  </div>
+  <dialog id="user" aria-labelledby="user-name" class="bg-panel text-body rounded-2xl w-[min(94vw,520px)] p-0"><div id="user-body" class="p-7"></div></dialog>
+  <p id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-head text-page rounded-full px-6 py-3 transition opacity-0 pointer-events-none"></p>
+  <script src="src/dist/admin.js"></script>
+</body>
+</html>

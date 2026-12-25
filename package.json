@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "css": "tailwindcss -i src/input.css -o src/output.css --minify",
-    "js": "esbuild src/js/app.js src/js/dashboard.js --bundle --minify --outdir=src/dist",
+    "js": "esbuild src/js/app.js src/js/dashboard.js src/js/admin.js --bundle --minify --outdir=src/dist",
     "bundle": "npm run css && npm run js",
     "dev": "node server/dev.js",
     "test": "node --test server/test.js"

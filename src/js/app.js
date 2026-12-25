@@ -2,7 +2,7 @@ import Swiper from 'swiper'
 import { Navigation, Pagination, Autoplay, A11y } from 'swiper/modules'
 import { servers, testimonials } from './data.js'
 import { createGlobe } from './globe.js'
-import { plans, yearly } from './plans.js'
+import { yearly } from './plans.js'
 import { api, online } from './api.js'
 import { openAccount } from './account.js'
 
@@ -32,7 +32,7 @@ function count(el) {
 
 /* ---------- mobile menu ---------- */
 const menuBtn = $('#menu-btn'), menu = $('#menu')
-const setMenu = (open) => { menu.classList.toggle('max-md:hidden', !open); menuBtn.setAttribute('aria-expanded', open) }
+const setMenu = (open) => { menu.classList.toggle('max-lg:hidden', !open); menuBtn.setAttribute('aria-expanded', open) }
 menuBtn.onclick = () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true')
 menu.addEventListener('click', (e) => e.target.closest('a') && setMenu(false))
 
@@ -113,30 +113,13 @@ $$('[name=billing]').forEach((r) => { r.onchange = () => {
     })
   })
 } })
-function suggest() {
-  const n = +$('#need').value, name = Object.keys(plans).find((p) => plans[p].devices >= n)
-  $('#need-text').textContent = n
-  $('#need-plan').textContent = `${name} covers up to ${plans[name].devices} devices${plans[name].month ? '' : ', at no cost'}.`
-  $$('.plan').forEach((c) => { const on = c.dataset.name === name; c.classList.toggle('picked', on); c.querySelector('.fit').hidden = !on })
-}
-$('#need').oninput = suggest; suggest()
-$$('.plan').forEach((c) => {
-  if (calm) return
-  c.onpointermove = (e) => {
-    if (e.pointerType === 'touch') return
-    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
-    c.style.setProperty('--ry', `${(x - 0.5) * 9}deg`); c.style.setProperty('--rx', `${(0.5 - y) * 7}deg`)
-    c.style.setProperty('--mx', `${x * 100}%`); c.style.setProperty('--my', `${y * 100}%`)
-  }
-  c.onpointerleave = () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg') }
-})
 function confetti(box) {
   if (calm) return
   const r = box.getBoundingClientRect()
   for (let i = 0; i < 34; i++) {
     const el = document.createElement('i'), a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, d = 90 + Math.random() * 170
     el.className = 'confetti'
-    el.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + 40}px;background:${['#f53838', '#ffb648', '#1a8f57', '#ff9b9b'][i % 4]}`
+    el.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + 10}px;background:${['#f53838', '#ffb648', '#1a8f57', '#ff9b9b'][i % 4]}`
     document.body.append(el)
     const x = Math.cos(a) * d, y = Math.sin(a) * d
     el.animate([{ transform: 'none' }, { transform: `translate(${x}px,${y}px) rotate(${x * 2}deg)`, offset: 0.4, easing: 'ease-in' }, { transform: `translate(${x * 1.4}px,${y + 330}px) rotate(${x * 5}deg)`, opacity: 0 }], { duration: 1300 + Math.random() * 500, easing: 'ease-out' }).onfinish = () => el.remove()
@@ -311,16 +294,15 @@ $('#subscribe-form').onsubmit = async (e) => {
 /* ---------- encryption demo: real AES-256-GCM ---------- */
 let key, run = 0
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(' ')
-async function encrypt(fresh) {
+async function encrypt() {
   const id = ++run, text = $('#msg').value, on = $('#protect').checked
   if (!on) {
     $('#wire').textContent = text || '(nothing yet)'; $('#opened').textContent = 'No VPN server is in use.'
-    $('#wire-note').textContent = 'Readable by others'; $('#rekey').disabled = true
+    $('#wire-note').textContent = 'Readable by others'
     return
   }
-  $('#rekey').disabled = false
   try {
-    if (!key || fresh) key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
+    if (!key) key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
     const iv = crypto.getRandomValues(new Uint8Array(12))
     const sealed = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(text))
     const opened = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, sealed))
@@ -331,5 +313,4 @@ async function encrypt(fresh) {
 }
 $('#msg').oninput = () => encrypt()
 $('#protect').onchange = () => encrypt()
-$('#rekey').onclick = () => encrypt(true)
 encrypt()

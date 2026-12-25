@@ -1,6 +1,7 @@
 import { servers } from './data.js'
 import { createGlobe } from './globe.js'
 import { plans } from './plans.js'
+import { bars } from './chart.js'
 import { api, online } from './api.js'
 
 async function main(await_me) {
@@ -158,23 +159,8 @@ $('#csv').onclick = () => {
 
 function chart() {
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 6 + i); return d })
-  const v = days.map((d) => db.history.filter((h) => new Date(h.start).toDateString() === d.toDateString()).reduce((s, h) => s + h.mins, 0))
-  const top = Math.max(60, Math.ceil(Math.max(...v) / 60) * 60), H = 170, W = 520, y = (n) => 10 + H - (n / top) * H
-  const best = v.indexOf(Math.max(...v))
-  const name = (d) => d.toLocaleDateString([], { weekday: 'short' })
   $('#chart-note').textContent = db.history.some((h) => h.sample) ? 'Sample data, plus your own demo sessions' : 'Your demo sessions'
-  $('#chart').innerHTML = `<svg viewBox="0 0 ${W} 215" class="w-full" role="group" aria-label="Minutes connected each day">
-    ${[0, top / 2, top].map((n) => `<line x1="40" x2="${W}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="32" y="${y(n) + 4}" text-anchor="end" font-size="13" fill="var(--body)">${n}</text>`).join('')}
-    ${v.map((n, i) => { const x = 40 + i * 68.5 + 22, h = y(0) - y(n), r = Math.min(4, h)
-      return `<rect class="bar-hit" data-tip="${name(days[i])}: ${n} minutes" data-x="${(x + 12) / W * 100}" data-y="${y(n) / 215 * 100}" x="${40 + i * 68.5}" y="0" width="68" height="${y(0)}" fill="transparent" tabindex="0" role="img" aria-label="${name(days[i])}: ${n} minutes"/>
-      <path class="bar" pointer-events="none" d="M${x} ${y(0)}V${y(n) + r}q0 ${-r} ${r} ${-r}h${24 - 2 * r}q${r} 0 ${r} ${r}V${y(0)}z"/>
-      <text x="${x + 12}" y="205" text-anchor="middle" font-size="13" fill="var(--body)">${name(days[i])}</text>${i === best && n ? `<text x="${x + 12}" y="${y(n) - 6}" text-anchor="middle" font-size="13" fill="var(--head)">${n}</text>` : ''}` }).join('')}
-  </svg><span id="tip" class="absolute -translate-x-1/2 -translate-y-full bg-head text-page text-sm rounded-lg px-3 py-1.5 whitespace-nowrap pointer-events-none" hidden></span>`
-  $$('.bar-hit').forEach((b) => {
-    const on = () => { const t = $('#tip'); t.textContent = b.dataset.tip; t.style.left = Math.min(86, Math.max(14, b.dataset.x)) + '%'; t.style.top = Math.max(18, b.dataset.y) + '%'; t.hidden = false }
-    const off = () => { $('#tip').hidden = true }
-    b.onmouseenter = on; b.onfocus = on; b.onmouseleave = off; b.onblur = off
-  })
+  bars($('#chart'), days.map((d) => { const n = db.history.filter((h) => new Date(h.start).toDateString() === d.toDateString()).reduce((t, h) => t + h.mins, 0), day = d.toLocaleDateString([], { weekday: 'short' }); return { n, label: day, tip: `${day}: ${n} minutes` } }), 60, 'Minutes connected each day')
 }
 
 /* ---------- dark mode, shared with the home page ---------- */
