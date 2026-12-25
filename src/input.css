@@ -87,6 +87,10 @@ details[open] summary span { rotate: 45deg; }
 .node circle + circle { fill: none; stroke: var(--head); }
 .open .node:nth-of-type(3) { opacity: .3; }
 
+/* speed test */
+.speed-card { background: linear-gradient(150deg, #7d1220, #0b132a 58%); color: #d5dae6; border-radius: 28px; padding: clamp(24px, 5vw, 64px); }
+.sp-bar { display: block; height: 100%; width: 0; border-radius: 4px; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+
 /* pricing */
 .bill::before { content: ""; position: absolute; inset: 4px 50% 4px 4px; border-radius: 99px; background: #d32323; transition: translate .35s cubic-bezier(.3,1.4,.5,1); }
 .bill:has([value=yearly]:checked)::before { translate: 100% 0; }

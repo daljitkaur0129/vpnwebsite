@@ -70,6 +70,8 @@ const view = (u) => ({ user: { name: u.name, email: u.email, plan: u.plan }, dat
 /* ---------- routes ---------- */
 const routes = {
   'GET health': async () => { await sql('select 1'); return { ok: true } },
+  // random bytes, so nothing on the way can shrink them; used by the speed test
+  'GET speed': async (req) => { await limit('speed', address(req), 40); return randomBytes(3_000_000) },
   'GET me': async (req) => { const u = await user(req); return u ? view(u) : { user: null } },
   'POST signup': async (req, res, b) => {
     await limit('signup', address(req), 10)
@@ -142,7 +144,10 @@ export default async function handler(req, res) {
       try { body = req.body } catch { fail(400, 'That request could not be read.') }
       if (!body || typeof body !== 'object') fail(400, 'That request could not be read.')
     }
-    done(200, await route(req, res, body))
+    const out = await route(req, res, body)
+    if (!Buffer.isBuffer(out)) return done(200, out)
+    res.setHeader('Content-Type', 'application/octet-stream'); res.setHeader('Content-Length', out.length)
+    res.end(out)
   } catch (e) {
     if (!e.status) console.error(e)
     done(e.status || 500, { error: e.status ? e.message : 'Something went wrong. Please try again.' })

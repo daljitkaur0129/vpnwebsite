@@ -55,6 +55,9 @@ test('subscribe twice keeps one row, and guessing is limited', async () => {
   let last; for (let i = 0; i < 9; i++) last = await call('POST', 'login', { email: 'guess@b.co', password: 'x' })
   assert.equal(last.status, 429)
 })
+test('the speed test file has the right size', async () => {
+  const r = await fetch(base + '/api/speed'); assert.equal(r.headers.get('content-type'), 'application/octet-stream'); assert.equal((await r.arrayBuffer()).byteLength, 3_000_000)
+})
 test('server files are not served, and an account can be deleted', async () => {
   for (const p of ['/server/app.js', '/.env', '/package.json', '/src/..%2fserver/app.js', '/src/%2e%2e/.env']) assert.equal((await fetch(base + p)).status, 404, p)
   assert.equal((await call('DELETE', 'me', { password: 'bad' })).status, 401)

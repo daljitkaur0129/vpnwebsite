@@ -235,6 +235,79 @@ $('#subscribe-form').onsubmit = async (e) => {
   if (!calm) new IntersectionObserver(([e]) => { const go = e.isIntersecting && !seen; seen = e.isIntersecting; if (go) requestAnimationFrame(loop) }).observe(box)
 }
 
+/* ---------- speed test ---------- */
+{
+  const ticks = [0, 5, 10, 25, 50, 100, 250, 500], shown = { v: 0 }
+  const place = (v) => { for (let i = 1; i < ticks.length; i++) if (v <= ticks[i]) return (i - 1 + (v - ticks[i - 1]) / (ticks[i] - ticks[i - 1])) / 7; return 1 }
+  const nice = (v) => (v < 10 ? v.toFixed(1) : String(Math.round(v)))
+  function draw(v) {
+    shown.v = v
+    $('#dial').setAttribute('stroke-dasharray', `${place(v) * 100} 200`); $('#dial').style.opacity = v ? 1 : 0
+    $('#needle').setAttribute('transform', `rotate(${place(v) * 180 - 90} 200 200)`); $('#mbps').textContent = v ? nice(v) : '0'
+  }
+  let sweep = 0
+  const glide = (to, ms = 500) => new Promise((ok) => {
+    const id = ++sweep, from = shown.v, t0 = performance.now()
+    if (calm) { draw(to); return ok() }
+    const step = (t) => { if (id !== sweep) return ok(); const k = Math.min(1, Math.max(0, (t - t0) / ms)); draw(from + (to - from) * (1 - (1 - k) ** 3)); k < 1 ? requestAnimationFrame(step) : ok() }
+    requestAnimationFrame(step)
+  })
+  // real measurement: download random bytes from this website's server
+  async function measure() {
+    let ping = Infinity, best = 0
+    for (let i = 0; i < 6; i++) { const t = performance.now(); await fetch('assets/images/arrow-right.png', { cache: 'no-store' }); ping = Math.min(ping, performance.now() - t) }
+    const begin = performance.now()
+    for (let i = 0; i < 4 && performance.now() - begin < 8000; i++) {
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10000)
+      let size = 0, t0 = 0, first = 0
+      try {
+        const r = await fetch('api/speed', { cache: 'no-store', signal: stop.signal })
+        if (!r.ok) throw new Error((await r.json()).error)
+        const reader = r.body.getReader()
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          if (!t0) { t0 = performance.now(); first = value.length } // start the clock when data arrives
+          size += value.length
+          const s = (performance.now() - t0) / 1000
+          if (s > 0.15) glide((size - first) * 8 / 1e6 / s, 250)
+        }
+      } catch (e) { if (e.name !== 'AbortError') throw e }
+      clearTimeout(timer)
+      const s = (performance.now() - t0) / 1000
+      if (t0 && s > 0.005) best = Math.max(best, (size - first) * 8 / 1e6 / s)
+    }
+    if (!best) throw new Error('The test could not finish. Please try again.')
+    return { mbps: best, ping: Math.round(ping), real: true }
+  }
+  let result
+  // a guess, not a measurement: encryption costs about 7%, and distance costs more
+  const withVpn = (r, s) => ({ mbps: r.mbps * (0.93 - Math.min(0.45, s.ping / 600)), ping: r.ping + s.ping })
+  function report() {
+    if (!result) return
+    const s = servers[+$('#speed-city').value], v = withVpn(result, s)
+    $('#speed-out').hidden = false
+    $('#sp-off').textContent = `${nice(result.mbps)} Mbps, ${result.ping} ms`; $('#sp-on').textContent = `~${nice(v.mbps)} Mbps, ~${v.ping} ms`
+    $('#sp-name').textContent = `With VPN in ${s.city} (estimate)`
+    requestAnimationFrame(() => { $('#bar-off').style.width = '100%'; $('#bar-on').style.width = v.mbps / result.mbps * 100 + '%' })
+    $('#speed-note').textContent = `${result.real ? 'Measured now between your device and this website.' : 'Sample numbers, because this is a preview. The live website measures your real connection.'} The VPN line is an estimate from distance and encryption.`
+  }
+  $('#speed-city').innerHTML = servers.map((s, i) => `<option value="${i}">${s.city}, ${s.country}</option>`).join('')
+  $('#speed-city').onchange = report
+  $('#speed-go').onclick = async (e) => {
+    const b = e.currentTarget
+    b.disabled = true; $('#speed-state').textContent = 'Measuring…'; await glide(0, 300)
+    try {
+      if (await online) result = await measure()
+      else { for (const v of [38, 71, 96, 80]) await glide(v, 450); result = { mbps: 85, ping: 14, real: false } }
+      await glide(result.mbps, 600)
+      $('#speed-state').textContent = result.real ? 'Your speed right now' : 'Sample result'; b.textContent = 'Test again'; report()
+    } catch (x) { glide(0); $('#speed-state').textContent = x.message }
+    b.disabled = false
+  }
+  draw(0)
+}
+
 /* ---------- encryption demo: real AES-256-GCM ---------- */
 let key, run = 0
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(' ')

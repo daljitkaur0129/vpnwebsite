@@ -9,6 +9,7 @@ This is a design project. It is not a real VPN, does not change your connection 
 
 ## Features
 - 3D globe with 30 locations, search and a connection demo
+- Speed test that measures the real connection to the site and estimates the speed with a VPN
 - Encryption demo that runs real AES-256-GCM in the browser
 - Accounts: sign up, sign in, sign out, delete account
 - Dashboard saved to your account: favourites, devices, security settings and history

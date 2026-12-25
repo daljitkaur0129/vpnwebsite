@@ -90,6 +90,31 @@
     </div>
   </section>
 
+  <!-- Speed test -->
+  <section class="wrap pt-24" id="speed">
+    <div class="speed-card grid lg:grid-cols-2 gap-10 items-center" data-aos>
+      <div class="text-center">
+        <svg viewBox="0 0 400 228" class="w-full max-w-md mx-auto" role="img" aria-label="Speed dial">
+          <path d="M40 200A160 160 0 0 1 360 200" fill="none" stroke="#ffffff24" stroke-width="20" stroke-linecap="round"/>
+          <path id="dial" d="M40 200A160 160 0 0 1 360 200" fill="none" stroke="#f53838" stroke-width="20" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/>
+          <g fill="#cbd2e1" font-size="14" text-anchor="middle" dominant-baseline="middle"><text x="78.0" y="200.0">0</text><text x="90.1" y="147.1">5</text><text x="123.9" y="104.6">10</text><text x="172.9" y="81.1">25</text><text x="227.1" y="81.1">50</text><text x="276.1" y="104.6">100</text><text x="309.9" y="147.1">250</text><text x="322.0" y="200.0">500</text></g>
+          <g id="needle" transform="rotate(-90 200 200)"><path d="M195 200L200 98L205 200z" fill="#fff"/></g><circle cx="200" cy="200" r="11" fill="#fff"/>
+        </svg>
+        <p class="text-white"><b id="mbps" class="text-5xl font-medium tabular-nums">0</b> Mbps</p><p id="speed-state" role="status" class="mt-2 min-h-6">Press start to measure</p>
+      </div>
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-medium leading-tight mb-4 !text-white">How fast is your internet?</h2>
+        <p class="leading-relaxed mb-6">Measure your connection, then see what to expect with a VPN. Encryption and distance always cost a little speed, so a nearby server is best.</p>
+        <div class="flex flex-wrap gap-3 mb-7"><button id="speed-go" class="btn !bg-white !text-[#0b132a] hover:!bg-[#ffe3e3]">Start the test</button>
+          <select id="speed-city" aria-label="VPN location" class="rounded-xl border border-white/30 bg-[#0b132a] text-white px-4 py-3 min-w-0"></select></div>
+        <dl id="speed-out" class="space-y-5" hidden>
+          <div><dt class="flex justify-between gap-3 mb-2"><span>Without VPN</span><b id="sp-off" class="font-medium text-white tabular-nums"></b></dt><dd class="h-2.5 rounded bg-white/15"><i id="bar-off" class="sp-bar bg-[#f56b6b]"></i></dd></div>
+          <div><dt class="flex justify-between gap-3 mb-2"><span id="sp-name"></span><b id="sp-on" class="font-medium text-white tabular-nums"></b></dt><dd class="h-2.5 rounded bg-white/15"><i id="bar-on" class="sp-bar bg-[#35b57a]"></i></dd></div>
+          <p id="speed-note" class="text-sm"></p></dl>
+      </div>
+    </div>
+  </section>
+
   <!-- Encryption demo: real AES-256-GCM in the browser -->
   <section class="wrap py-24" id="encryption">
     <div class="max-w-2xl mb-10" data-aos><h2 class="text-3xl sm:text-4xl font-medium leading-tight mb-4">See what encryption does</h2>
