@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | LaslesVPN</title>
+  <link rel="icon" href="assets/images/logo.png"><link href="./src/output.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-soft min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
+  <aside class="bg-panel border-b lg:border-b-0 lg:border-r border-line lg:h-screen lg:sticky top-0 p-5 flex flex-col gap-5 min-w-0">
+    <div class="flex items-center justify-between"><a href="index.html" class="flex items-center gap-2 text-xl text-head"><img src="assets/images/logo.png" alt="" class="h-7"><span>Lasles<b>VPN</b></span></a>
+      <button id="theme" class="size-9 grid place-items-center rounded-full border border-line text-head" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button></div>
+    <nav aria-label="Dashboard"><ul class="side flex lg:flex-col gap-1 overflow-x-auto"><li><a href="#overview" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Overview</a></li><li><a href="#servers" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Locations</a></li><li><a href="#devices" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Devices</a></li><li><a href="#security" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Security</a></li><li><a href="#activity" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Activity</a></li><li><a href="#account" class="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:text-head">Account</a></li></ul></nav>
+    <div class="mt-auto max-lg:hidden"><a href="#account" class="block bg-soft rounded-xl p-4 mb-4"><b id="who" class="block font-medium text-head truncate">…</b><span id="plan-name"></span> plan</a><p class="text-sm">Design demo. It does not change your real connection. <span id="saved-note"></span></p></div>
+  </aside>
+
+  <main class="p-5 sm:p-8 min-w-0 max-w-[1240px] w-full">
+    <div id="paused" hidden class="mb-6 rounded-2xl border border-primary-500 bg-panel p-5 flex flex-wrap items-center justify-between gap-4" role="alert"><p class="text-head"><b class="font-medium">Kill switch is on.</b> With no VPN, internet traffic would be paused now.</p><button id="resume" class="btn-line !px-6">Allow traffic</button></div>
+
+    <section data-view="overview">
+      <h1 class="text-3xl font-medium mb-6">Overview</h1>
+      <div class="grid xl:grid-cols-[1fr_360px] gap-6">
+        <div class="bg-panel border border-line rounded-2xl p-6 !p-2"><div id="globe" class="h-[320px] sm:h-[460px] min-w-0"></div></div>
+        <div class="bg-panel border border-line rounded-2xl p-6 flex flex-col items-center text-center justify-center">
+          <button id="power" data-state="off" class="size-28 rounded-full bg-primary-600 text-white grid place-items-center mb-7" aria-label="Connect"><svg viewBox="0 0 24 24" class="size-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.3 7a8 8 0 1 0 11.4 0"/></svg></button>
+          <b id="status" aria-live="polite" class="text-2xl font-medium text-head">Not connected</b><span id="place" class="mb-5"></span>
+          <dl class="grid grid-cols-2 gap-3 w-full tabular-nums mb-5"><div class="bg-soft rounded-xl p-3"><dt class="text-sm">Time</dt><dd id="time" class="text-lg text-head">00:00:00</dd></div><div class="bg-soft rounded-xl p-3"><dt class="text-sm">Estimated ping</dt><dd id="ping" class="text-lg text-head"></dd></div></dl>
+          <a href="#servers" class="btn-line w-full">Change location</a>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-[1fr_1fr] gap-6 mt-6">
+        <div class="bg-panel border border-line rounded-2xl p-6"><h2 class="text-lg font-medium">Minutes connected, last 7 days</h2><p id="chart-note" class="text-sm mb-4"></p><div id="chart" class="relative"></div></div>
+        <div class="bg-panel border border-line rounded-2xl p-6"><h2 class="text-lg font-medium mb-3">Favourite locations</h2><ul id="favs" class="divide-y divide-line"></ul></div>
+      </div>
+    </section>
+
+    <section data-view="servers" hidden>
+      <h1 class="text-3xl font-medium mb-6">Locations</h1>
+      <div class="flex flex-wrap gap-3 mb-5"><input id="find" type="search" class="field sm:!w-72" placeholder="Search a city or country" aria-label="Search a city or country">
+        <select id="sort" class="field sm:!w-52" aria-label="Sort by"><option value="ping">Lowest ping first</option><option value="city">City, A to Z</option><option value="country">Country, A to Z</option></select>
+        <button id="best" class="btn">Use the fastest server</button></div>
+      <ul id="list" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3"></ul>
+    </section>
+
+    <section data-view="devices" hidden>
+      <h1 class="text-3xl font-medium mb-2">Devices</h1><p id="dev-count" class="mb-6"></p>
+      <form id="dev-form" class="flex flex-wrap gap-3 mb-5"><input id="dev-name" class="field sm:!w-72" required maxlength="30" placeholder="Name, e.g. My phone" aria-label="Device name">
+        <select id="dev-type" class="field sm:!w-40" aria-label="Device type"><option>Phone</option><option>Laptop</option><option>Tablet</option><option>TV</option></select><button class="btn">Add device</button></form>
+      <ul id="devs" class="bg-panel border border-line rounded-2xl p-6 !py-2 divide-y divide-line max-w-3xl"></ul>
+    </section>
+
+    <section data-view="security" hidden>
+      <h1 class="text-3xl font-medium mb-6">Security</h1>
+      <div class="grid xl:grid-cols-2 gap-6 items-start">
+        <div class="bg-panel border border-line rounded-2xl p-6"><h2 class="text-lg font-medium">Connection</h2><div class="divide-y divide-line">
+          <label class="flex items-center justify-between gap-6 py-4 cursor-pointer"><span><b class="block font-medium text-head">Kill switch</b>Pause internet traffic if the VPN disconnects.</span><input type="checkbox" class="switch" data-set="kill"></label><label class="flex items-center justify-between gap-6 py-4 cursor-pointer"><span><b class="block font-medium text-head">Connect automatically</b>Connect to the last location when the dashboard opens.</span><input type="checkbox" class="switch" data-set="auto"></label><label class="flex items-center justify-between gap-6 py-4 cursor-pointer"><span><b class="block font-medium text-head">Block trackers</b>Stop known advertising trackers.</span><input type="checkbox" class="switch" data-set="ads"></label>
+          <fieldset class="py-4"><legend class="font-medium text-head float-left w-full mb-3">Protocol</legend><label class="flex gap-3 mb-2 clear-both cursor-pointer"><input type="radio" name="proto" value="WireGuard" class="accent-primary-600">WireGuard, usually faster</label><label class="flex gap-3 cursor-pointer"><input type="radio" name="proto" value="OpenVPN" class="accent-primary-600">OpenVPN, works on more networks</label></fieldset></div></div>
+        <div class="bg-panel border border-line rounded-2xl p-6"><h2 class="text-lg font-medium mb-1">Password generator</h2><p class="mb-4">Made on your device with secure random numbers. It is never saved.</p>
+          <output id="pass" class="block font-mono text-lg text-head bg-soft rounded-xl p-4 break-all min-h-15"></output>
+          <p id="strength" class="mt-3 mb-4"></p>
+          <label class="block text-head">Length: <b id="len-text">18</b><input id="len" type="range" min="8" max="40" value="18" class="w-full accent-primary-600 mt-2"></label>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 my-4"><label class="flex gap-2 cursor-pointer"><input id="num" type="checkbox" checked class="accent-primary-600">Numbers</label><label class="flex gap-2 cursor-pointer"><input id="sym" type="checkbox" checked class="accent-primary-600">Symbols</label></div>
+          <div class="flex flex-wrap gap-3"><button id="copy" class="btn">Copy</button><button id="again" class="btn-line !rounded-xl">Make another</button></div></div>
+      </div>
+    </section>
+
+    <section data-view="activity" hidden>
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6"><h1 class="text-3xl font-medium">Activity</h1><div class="flex gap-3"><button id="csv" class="btn-line !px-6">Download CSV</button><button id="clear" class="btn-line !px-6">Clear history</button></div></div>
+      <div class="bg-panel border border-line rounded-2xl p-6 overflow-x-auto"><table class="w-full text-left"><thead class="text-head"><tr><th class="py-2 pr-4 font-medium">Started</th><th class="py-2 pr-4 font-medium">Location</th><th class="py-2 pr-4 font-medium">Protocol</th><th class="py-2 font-medium text-right">Minutes</th></tr></thead><tbody id="rows" class="divide-y divide-line"></tbody></table></div>
+      <p class="text-sm mt-4">Rows marked “sample” were added to show how the page looks. Your own demo sessions appear at the top.</p>
+    </section>
+
+    <section data-view="account" hidden>
+      <h1 class="text-3xl font-medium mb-6">Account</h1>
+      <div class="grid xl:grid-cols-2 gap-6 items-start">
+        <div class="bg-panel border border-line rounded-2xl p-6"><h2 class="text-lg font-medium mb-1">Your plan</h2><p id="plan-text" class="mb-5"></p><a href="index.html#pricing" class="btn">See all plans</a></div>
+        <div id="acc-in" class="bg-panel border border-line rounded-2xl p-6" hidden><h2 class="text-lg font-medium mb-1">Signed in</h2><p id="acc-email" class="mb-5 break-all"></p><button id="sign-out" class="btn-line !rounded-xl">Sign out</button>
+          <details class="mt-6 border-t border-line pt-4"><summary class="list-none text-head underline underline-offset-4">Delete my account</summary><form id="delete-form" class="pt-4"><p class="mb-3">This removes your account and everything saved in it. It cannot be undone.</p><label class="block text-head">Password<input id="delete-pass" type="password" required autocomplete="current-password" class="field mt-1.5"></label><p id="delete-note" role="alert" class="my-3 text-head"></p><button class="btn">Delete account</button></form></details></div>
+        <div id="acc-out" class="bg-panel border border-line rounded-2xl p-6" hidden><h2 class="text-lg font-medium mb-1">Not signed in</h2><p class="mb-5">With an account, your devices, favourites and settings follow you to other browsers.</p><a href="index.html" class="btn-line !rounded-xl">Go to sign up</a></div>
+      </div>
+    </section>
+  </main>
+  <p id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-head text-page rounded-full px-6 py-3 transition opacity-0 pointer-events-none whitespace-nowrap"></p>
+  <script src="src/dist/dashboard.js"></script>
+</body>
+</html>

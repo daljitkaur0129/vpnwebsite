@@ -1,6 +1,27 @@
 {
+  "name": "lasles-vpn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css": "tailwindcss -i src/input.css -o src/output.css --minify",
+    "js": "esbuild src/js/app.js src/js/dashboard.js --bundle --minify --outdir=src/dist",
+    "bundle": "npm run css && npm run js",
+    "dev": "node server/dev.js",
+    "test": "node --test server/test.js"
+  },
   "dependencies": {
-    "@tailwindcss/cli": "^4.1.11",
-    "tailwindcss": "^4.1.11"
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/cli": "^4.3.5",
+    "swiper": "^14.5.0",
+    "three": "^0.188.0"
+  },
+  "engines": {
+    "node": ">=20.12"
   }
 }

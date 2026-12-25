@@ -1,0 +1,29 @@
+// Postgres. Online it uses DATABASE_URL; server/dev.js plugs in a local one.
+let query, ready
+export function useDatabase(q) { query = q; ready = undefined }
+
+const schema = [
+  `create table if not exists users (id uuid primary key default gen_random_uuid(), email text unique not null, name text not null,
+     pass text not null, plan text not null default 'Free', data jsonb not null default '{}', created timestamptz not null default now())`,
+  `create table if not exists sessions (token text primary key, user_id uuid not null references users(id) on delete cascade, expires timestamptz not null)`,
+  `create table if not exists subscribers (email text primary key, created timestamptz not null default now())`,
+  `create table if not exists attempts (key text not null, at timestamptz not null default now())`,
+  `create index if not exists attempts_key on attempts (key, at)`,
+]
+async function open() {
+  if (!query) {
+    const url = process.env.DATABASE_URL || process.env.POSTGRES_URL
+    if (!url) throw Object.assign(new Error('No database is connected'), { status: 503 })
+    const { default: pg } = await import('pg')
+    const pool = new pg.Pool({ connectionString: url, max: 3 })
+    pool.on('error', (e) => console.error('database', e.message))
+    query = (text, values) => pool.query(text, values)
+  }
+  // two first visitors can create the same table at once; that is harmless
+  for (const s of schema) await query(s).catch((e) => { if (!['23505', '42P07'].includes(e.code)) throw e })
+}
+export async function sql(text, values = []) {
+  ready ??= open().catch((e) => { ready = undefined; throw e })
+  await ready
+  return (await query(text, values)).rows
+}

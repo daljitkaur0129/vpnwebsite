@@ -1,376 +1,206 @@
 <!doctype html>
-<html>
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaslesVPN: private internet, 30 locations</title>
+  <meta name="description" content="A VPN product concept: 3D server globe, encryption demo, pricing and a full dashboard.">
+  <link rel="icon" href="assets/images/logo.png">
+  <link href="./src/swiper.css" rel="stylesheet">
   <link href="./src/output.css" rel="stylesheet">
-<!--swiper js connection-->
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-/>
-
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-<!---aos animation-->
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />  
 </head>
+<body class="font-sans">
 
-<body class="font-primay">
-  
-
-  <!-- header section  -->
-    <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
-      <nav
-        class="max-w-[1440px] container mx-auto px-4 py-4 flex items-center justify-between"
-      >
-        <!-- Logo -->
-        <div class="text-2xl font-bold flex items-center gap-2">
-            <img src="assets/images/logo.png" alt="LaslesVPN" class="h-8"> 
-            <span class="text-red-500">LaslesVPN</span>
-        </div>
-
-      <!-- Menu -->
-      <ul class="hidden md:flex space-x-8">
-        <li><a href="#home" class="text-gray-900 font-medium text-lg hover:text-primary-500">Home</a></li>
-        <li><a href="#features" class="text-gray-900 font-medium text-lg hover:text-primary-500">Features</a></li>
-        <li><a href="#pricing" class="text-gray-900 font-medium text-lg hover:text-primary-500">Pricing</a></li>
-        <li><a href="#testimonials" class="text-gray-900 font-medium text-lg hover:text-primary-500">Testimonials</a></li>
-        <li><a href="#subscribe" class="text-gray-900 font-medium text-lg hover:text-primary-500">Help</a></li>
-      </ul>
-
-      <!-- Auth Buttons -->
-      <div class="space-x-4">
-        <button class="text-gray-900 font-medium text-lg hover:text-primary-500 hidden sm:inline-flex">Sign In</button>
-        <button class="bg-primary-500 text-white hover:bg-red-700 px-5 py-2 text-lg font-semibold rounded-full cursor-pointer">Sign Up</button>
+  <!-- Header -->
+  <header class="bg-page/90 backdrop-blur border-b border-line fixed inset-x-0 top-0 z-50">
+    <nav class="wrap py-4 flex items-center justify-between gap-4" aria-label="Main">
+      <a href="#home" class="flex items-center gap-2 text-2xl text-head "><img src="assets/images/logo.png" alt="" class="h-8"><span>Lasles<b>VPN</b></span></a>
+      <ul id="menu" class="flex max-md:hidden max-md:absolute max-md:top-full max-md:inset-x-0 max-md:flex-col max-md:bg-page max-md:border-b max-md:border-line max-md:p-5 md:gap-8 text-head"><li><a href="#features" class="block py-2 hover:text-primary-500">Features</a></li><li><a href="#locations" class="block py-2 hover:text-primary-500">Locations</a></li><li><a href="#pricing" class="block py-2 hover:text-primary-500">Pricing</a></li><li><a href="#testimonials" class="block py-2 hover:text-primary-500">Testimonials</a></li><li><a href="#help" class="block py-2 hover:text-primary-500">Help</a></li>
+        <li class="md:hidden signed-out"><button data-open="in" class="py-2">Sign In</button></li><li class="md:hidden signed-in" hidden><a href="dashboard.html" class="block py-2">Dashboard</a></li></ul>
+      <div class="flex items-center gap-3">
+        <button id="theme" class="size-10 grid place-items-center rounded-full border border-line text-head" aria-label="Dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+        <button data-open="in" class="signed-out max-lg:hidden text-head font-medium px-2">Sign In</button>
+        <button data-open="up" class="signed-out btn-line max-sm:hidden !px-7 whitespace-nowrap">Sign Up</button>
+        <a href="dashboard.html" class="signed-in btn-line !px-6 whitespace-nowrap max-sm:hidden" hidden>Dashboard</a>
+        <button id="menu-btn" class="md:hidden size-10 grid place-items-center text-head" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" class="size-6" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-[1440px] container mx-auto px-4 py-28 flex flex-col md:flex-row items-center gap-12" id="home">
-    <div class="md:w-1/2 mb-8 md:mb-0 space-y-8" data-aos="fade-right">
-      <h1 class="lg:text-7xl md:text-6xl text-5xl font-bold text-gray-900 leading-tight">
-        Want anything to be easy with LaslesVPN.
-      </h1>
-      <p class="text-gray-800 text-xl font-medium leading-relaxed max-w-xl">
-        Provide a network for all your needs with ease and fun using LaslesVPN. Discover interesting features from us.
-      </p>
-      <button class="bg-primary-500 text-white px-12 py-4 rounded-lg hover:bg-red-700 shadow-lg hover:shadow-xl transition duration-300 text-xl font-semibold cursor-pointer">
-        Get Started
-      </button>
+  <main>
+  <!-- Hero -->
+  <section class="wrap pt-36 pb-16 grid md:grid-cols-2 items-center gap-12" id="home">
+    <div class="space-y-7">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight rise"><span style="--i:0">Want</span> <span style="--i:1">anything</span> <span style="--i:2">to</span> <span style="--i:3">be</span> <span style="--i:4">easy</span> <span style="--i:5">with</span> <span style="--i:6"><b>LaslesVPN.</b></span></h1>
+      <p class="text-lg leading-relaxed max-w-lg">Provide a network for all your needs with ease and fun using LaslesVPN. Discover interesting features from us.</p>
+      <div class="flex flex-wrap gap-4"><button data-open="up" class="btn">Get Started</button><a href="dashboard.html" class="btn-line !rounded-xl">Open the dashboard</a></div>
     </div>
-
-    <div class="md:w-1/2" data-aos="fade-left">
-      <img src="../assets/images/banner.png" alt="banner" class="w-full h-auto rounded-lg shadow-lg" />
-    </div>
-  </section>
-
-  <!-- Stats Section -->
-  <section class="max-w-[1440px] container mx-auto px-4">
-    <div class="bg-white rounded-xl shadow-lg p-8" data-aos="fade-up">
-      <div class="flex flex-col md:flex-row justify-around items-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
-
-        <!-- Users -->
-        <div class="flex items-center gap-6 px-8 py-6 w-full md:w-auto">
-          <div class="p-5 shrink-0 bg-secondary/65 rounded-full">
-            <img src="assets/images/user.png" alt="User image" class="size-8">
-          </div>
-          <div>
-            <h3 class="text-3xl font-bold text-gray-900">90+</h3>
-            <p class="text-gray-800 text-lg font-medium">Users</p>
-          </div>
-        </div>
-
-        <!-- Location -->
-        <div class="flex items-center gap-6 px-8 py-6 w-full md:w-auto">
-          <div class="p-5 shrink-0 bg-secondary/65 rounded-full">
-            <img src="assets/images/location.png" alt="Location image" class="size-8">
-          </div>
-          <div>
-            <h3 class="text-3xl font-bold text-gray-900">30+</h3>
-            <p class="text-gray-800 text-lg font-medium">Locations</p>
-          </div>
-        </div>
-
-        <!-- Storage -->
-        <div class="flex items-center gap-6 px-8 py-6 w-full md:w-auto">
-          <div class="p-5 shrink-0 bg-secondary/65 rounded-full">
-            <img src="assets/images/storage.png" alt="Storage image" class="size-8">
-          </div>
-          <div>
-            <h3 class="text-3xl font-bold text-gray-900">50+</h3>
-            <p class="text-gray-800 text-lg font-medium">Servers</p>
-          </div>
-        </div>
-
+    <div class="relative">
+      <div id="hero-art" class="relative"><canvas id="net" class="absolute -inset-10 -z-10" aria-hidden="true"></canvas><img src="assets/images/banner.png" alt="Person working at a desk with a protected connection" class="w-full hero-float"></div>
+      <div class="mt-4 sm:absolute sm:-bottom-10 sm:left-4 bg-panel border border-line rounded-2xl shadow-xl px-5 py-4 flex items-center justify-between gap-6">
+        <div><b data-status class="block font-medium text-head">Not connected</b><span data-place class="text-sm">Mumbai, India</span></div>
+        <button id="hero-connect" class="btn !px-5 !py-2">Connect</button>
       </div>
     </div>
   </section>
 
-  <!-- Feature Section -->
-  <section class="section-container" id="features">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-12">
-      <div class="md:w-1/2" data-aos="fade-left">
-        <img src="assets/images/features.png" alt="feature image">
+  <!-- Stats -->
+  <section class="wrap" aria-label="LaslesVPN in numbers">
+    <div class="bg-panel border border-line rounded-xl shadow-lg flex flex-col md:flex-row justify-around md:items-center divide-y md:divide-y-0 md:divide-x divide-line" data-aos><div class="flex items-center gap-5 px-8 py-6"><span class="p-4 bg-primary-500/20 rounded-full"><img src="assets/images/user.png" alt="" class="size-7"></span><div><b data-count="90" class="block text-2xl text-head tabular-nums">90+</b>Users</div></div><div class="flex items-center gap-5 px-8 py-6"><span class="p-4 bg-primary-500/20 rounded-full"><img src="assets/images/location.png" alt="" class="size-7"></span><div><b data-count="30" class="block text-2xl text-head tabular-nums">30+</b>Locations</div></div><div class="flex items-center gap-5 px-8 py-6"><span class="p-4 bg-primary-500/20 rounded-full"><img src="assets/images/storage.png" alt="" class="size-7"></span><div><b data-count="50" class="block text-2xl text-head tabular-nums">50+</b>Servers</div></div></div>
+  </section>
+
+  <!-- Features -->
+  <section class="wrap py-24 grid md:grid-cols-2 items-center gap-12" id="features">
+    <img src="assets/images/features.png" alt="Smiling person holding a laptop" data-aos>
+    <div class="space-y-6" data-aos>
+      <h2 class="text-3xl sm:text-4xl font-medium leading-tight">We Provide Many Features You Can Use</h2>
+      <p class="leading-relaxed max-w-md">You can explore the feature that we provide with fun and have their own function each feature.</p>
+      <ul class="tick space-y-3"><li>Powerful online protection.</li><li>Internet without Borders.</li><li>Supercharged VPN.</li><li>No specific Time Limits.</li></ul>
+    </div>
+  </section>
+
+  <!-- Locations: 3D globe and connection demo -->
+  <section class="bg-soft py-24" id="locations">
+    <div class="wrap">
+      <div class="text-center mb-10" data-aos>
+        <h2 class="text-3xl sm:text-4xl font-medium mb-4">Huge Global Network of Fast VPN</h2>
+        <p>Pick a city from the list, or tap a red pin on the globe. Drag to turn it.</p>
       </div>
+      <div class="grid lg:grid-cols-[1fr_380px] gap-8 items-center">
+        <div id="globe" class="h-[340px] sm:h-[560px] min-w-0"></div>
+        <div class="bg-panel border border-line rounded-2xl shadow-xl p-6">
+          <div class="flex items-center gap-5 mb-5">
+            <button id="power" data-state="off" class="shrink-0 size-20 rounded-full bg-primary-600 text-white grid place-items-center" aria-label="Connect">
+              <svg viewBox="0 0 24 24" class="size-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.3 7a8 8 0 1 0 11.4 0"/></svg></button>
+            <div class="min-w-0"><b data-status aria-live="polite" class="block text-xl font-medium text-head">Not connected</b><span data-place>Mumbai, India</span></div>
+          </div>
+          <dl class="grid grid-cols-2 gap-3 mb-5 tabular-nums">
+            <div class="bg-soft rounded-xl px-4 py-3"><dt class="text-sm">Time</dt><dd id="time" class="text-lg text-head">00:00:00</dd></div>
+            <div class="bg-soft rounded-xl px-4 py-3"><dt class="text-sm">Estimated ping</dt><dd id="ping" class="text-lg text-head">0 ms</dd></div>
+          </dl>
+          <button id="fastest" class="btn w-full mb-4">Use the fastest server</button>
+          <input id="server-search" type="search" class="field mb-3" placeholder="Search a city or country" aria-label="Search a city or country">
+          <ul id="servers" class="space-y-2 h-56 overflow-y-auto pr-1"></ul>
+          <p class="text-sm mt-4">Demo only. It does not change your real connection.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 mt-16 bg-white rounded-2xl p-7"><img src="assets/images/netflix.png" alt="Netflix" class="h-9 grayscale hover:grayscale-0 transition"><img src="assets/images/reddit.png" alt="Reddit" class="h-9 grayscale hover:grayscale-0 transition"><img src="assets/images/amazon.png" alt="Amazon" class="h-9 grayscale hover:grayscale-0 transition"><img src="assets/images/discord.png" alt="Discord" class="h-9 grayscale hover:grayscale-0 transition"><img src="assets/images/spotify.png" alt="Spotify" class="h-9 grayscale hover:grayscale-0 transition"></div>
+    </div>
+  </section>
 
-      <div class="md:w-1/2 space-y-8" data-aos="fade-right">
-        <h2 class="text-gray-900 text-4xl font-bold leading-tight">We Provide Many <br> Features You Can Use</h2>
-        <p class="text-gray-800 text-lg font-medium leading-relaxed md:w-2/3">
-          You can explore the feature that we provide with fun and have their own function each feature.
-        </p>
+  <!-- Encryption demo: real AES-256-GCM in the browser -->
+  <section class="wrap py-24" id="encryption">
+    <div class="max-w-2xl mb-10" data-aos><h2 class="text-3xl sm:text-4xl font-medium leading-tight mb-4">See what encryption does</h2>
+      <p class="leading-relaxed">Type a message. Your browser encrypts it with AES-256, the same kind of cipher VPNs use, and shows what someone on the same Wi-Fi could read on an unprotected connection.</p></div>
+    <figure id="tunnel" class="mb-10 border border-line bg-panel rounded-2xl p-4 sm:p-8 overflow-hidden" data-aos>
+      <svg viewBox="0 0 1000 190" class="w-full" role="img" aria-label="Your device sends data through the VPN server to the website">
+        <path id="pipe" d="M110 90H480" stroke-width="46" stroke-linecap="round"/><path d="M110 90H890" stroke="var(--line)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <g id="packets"></g>
+        <g class="node"><circle cx="90" cy="90" r="46"/><path d="M68 74h44v28H68zM60 110h60"/></g>
+        <g class="node"><circle cx="500" cy="90" r="46"/><path d="M500 64l24 9v17c0 15-10 24-24 30-14-6-24-15-24-30V73zM490 91l8 8 14-16"/></g>
+        <g class="node"><circle cx="910" cy="90" r="46"/><circle cx="910" cy="90" r="23"/><path d="M887 90h46M910 67c15 14 15 32 0 46-15-14-15-32 0-46"/></g>
+        <g text-anchor="middle" fill="var(--head)" class="max-sm:text-[30px] text-[19px]"><text x="100" y="172">Your device</text><text x="500" y="172">VPN server</text><text x="900" y="172">Website</text></g>
+      </svg></figure>
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="border border-line bg-panel rounded-2xl p-6"><label for="msg" class="block font-medium text-head mb-3">You send</label>
+        <textarea id="msg" class="field h-32 resize-none" maxlength="140">Meet me at the station at 6</textarea>
+        <label class="flex items-center justify-between gap-4 mt-4 text-head cursor-pointer">VPN protection<input id="protect" type="checkbox" class="switch" checked></label></div>
+      <div class="border border-line bg-soft rounded-2xl p-6"><h3 class="font-medium mb-3">Others on the Wi-Fi see</h3><p id="wire" class="font-mono text-sm break-all leading-relaxed min-h-32"></p><p id="wire-note" class="mt-4 text-head"></p></div>
+      <div class="border border-line bg-panel rounded-2xl p-6"><h3 class="font-medium mb-3">The VPN server opens</h3><p id="opened" class="text-head break-words min-h-32"></p><button id="rekey" class="btn-line !px-6 mt-4">Use a new key</button></div>
+    </div>
+  </section>
 
-        <ul>
-          <li class="flex items-center gap-3 mb-2 text-gray-900 text-lg font-medium">
-            <img src="assets/images/tickgreen.jpeg" alt="tick icon" class="w-5 h-5 object-contain">
-            <span>Powerful online protection.</span>
-          </li>
-          <li class="flex items-center gap-3 mb-2 text-gray-900 text-lg font-medium">
-            <img src="assets/images/tickgreen.jpeg" alt="tick icon" class="w-5 h-5 object-contain">
-            <span>Internet without Borders.</span>
-          </li>
-          <li class="flex items-center gap-3 mb-2 text-gray-900 text-lg font-medium">
-            <img src="assets/images/tickgreen.jpeg" alt="tick icon" class="w-5 h-5 object-contain">
-            <span>Supercharged VPN.</span>
-          </li>
-          <li class="flex items-center gap-3 mb-2 text-gray-900 text-lg font-medium">
-            <img src="assets/images/tickgreen.jpeg" alt="tick icon" class="w-5 h-5 object-contain">
-            <span>No specific Time Limits.</span>
-          </li>
-        </ul>
+  <!-- Pricing -->
+  <section class="bg-soft py-24 overflow-hidden" id="pricing"><div class="wrap">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl sm:text-4xl font-medium mb-4">Choose Your Plan</h2>
+      <p class="mb-8">Let's choose the package that is best for you and explore it happily and cheerfully.</p>
+      <fieldset class="bill relative inline-grid grid-cols-2 bg-panel border border-line rounded-full p-1"><legend class="sr-only">Billing period</legend>
+        <label><input type="radio" name="billing" value="monthly" class="sr-only" checked>Monthly</label>
+        <label><input type="radio" name="billing" value="yearly" class="sr-only">Yearly, save 20%</label>
+      </fieldset>
+    </div>
+    <div class="max-w-xl mx-auto mb-14 bg-panel border border-line rounded-2xl px-6 py-5">
+      <label for="need" class="flex justify-between gap-4 text-head mb-3"><span>How many devices do you use?</span><b id="need-text" class="tabular-nums">4</b></label>
+      <input id="need" type="range" min="1" max="10" value="4" class="w-full accent-primary-600"><p id="need-plan" role="status" class="mt-2"></p>
+    </div>
+    <div class="grid md:grid-cols-3 max-w-6xl mx-auto gap-7 items-center max-md:gap-10" id="plans">
+      <article class="plan " data-name="Free" data-aos>
+        <span class="fit" hidden>Fits you</span>
+        <div class="plan-box"><img src="assets/images/box.png" alt=""></div>
+        <h3 class="text-2xl font-medium mb-1 ">Free</h3><p class="mb-5">To try it out</p>
+        <p class="mb-6"><span class="flex items-end justify-center gap-1 text-head"><b class="text-5xl font-medium">$0</b><span class="pb-1">forever</span></span><small class="block mt-2 text-sm">No card needed</small></p>
+        <button class="btn-line !rounded-xl !py-3 w-full mb-7" data-choose="Free">Choose Free</button>
+        <ul class="tick space-y-3 text-left w-full"><li>2 devices</li><li>5 nearest locations</li><li>Unlimited Bandwidth</li><li>Encrypted Connection</li><li>No Traffic Logs</li></ul>
+      </article>
+      <article class="plan plan-best" data-name="Standard" data-aos>
+        <span class="fit" hidden>Fits you</span>
+        <div class="plan-box"><img src="assets/images/box.png" alt=""></div>
+        <h3 class="text-2xl font-medium mb-1 !text-white">Standard</h3><p class="mb-5">For everyday use</p>
+        <p data-month="9.99" class="mb-6"><span class="flex items-end justify-center gap-1 text-white"><b class="text-5xl font-medium tabular-nums">$9.99</b><span class="pb-1">/month</span></span><small class="block mt-2 text-sm">Billed every month</small></p>
+        <button class="btn !bg-white !text-[#0b132a] hover:!bg-[#ffe3e3] w-full mb-7" data-choose="Standard">Choose Standard</button>
+        <ul class="tick space-y-3 text-left w-full"><li>5 devices</li><li>All 30 locations, Connect Anywhere</li><li>Unlimited Bandwidth</li><li>Encrypted Connection</li><li>No Traffic Logs</li></ul>
+      </article>
+      <article class="plan " data-name="Premium" data-aos>
+        <span class="fit" hidden>Fits you</span>
+        <div class="plan-box"><img src="assets/images/box.png" alt=""></div>
+        <h3 class="text-2xl font-medium mb-1 ">Premium</h3><p class="mb-5">For the whole family</p>
+        <p data-month="19.99" class="mb-6"><span class="flex items-end justify-center gap-1 text-head"><b class="text-5xl font-medium tabular-nums">$19.99</b><span class="pb-1">/month</span></span><small class="block mt-2 text-sm">Billed every month</small></p>
+        <button class="btn-line !rounded-xl !py-3 w-full mb-7" data-choose="Premium">Choose Premium</button>
+        <ul class="tick space-y-3 text-left w-full"><li>10 devices</li><li>All 30 locations, Connect Anywhere</li><li>Get New Features first</li><li>Unlimited Bandwidth</li><li>Encrypted Connection</li><li>No Traffic Logs</li></ul>
+      </article>
+    </div>
+    <details class="max-w-4xl mx-auto mt-14 border border-line bg-panel rounded-2xl px-6 py-4"><summary class="flex justify-between gap-4 list-none text-lg font-medium text-head">Compare every detail<span class="text-primary-500 transition text-2xl leading-none" aria-hidden="true">+</span></summary>
+      <div class="overflow-x-auto"><table class="w-full mt-4 min-w-[420px]"><thead class="text-head"><tr><td></td><th class="font-medium py-2">Free</th><th class="font-medium">Standard</th><th class="font-medium">Premium</th></tr></thead><tbody class="divide-y divide-line"><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Devices at once</th><td class="py-3 px-2 text-center text-head">2</td><td class="py-3 px-2 text-center text-head">5</td><td class="py-3 px-2 text-center text-head">10</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Locations</th><td class="py-3 px-2 text-center text-head">5</td><td class="py-3 px-2 text-center text-head">30</td><td class="py-3 px-2 text-center text-head">30</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Unlimited bandwidth</th><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">Encrypted connection</th><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">No traffic logs</th><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td><td class="py-3 px-2 text-center text-head">Yes</td></tr><tr><th scope="row" class="py-3 pr-4 text-left font-normal">New features first</th><td class="py-3 px-2 text-center text-head">No</td><td class="py-3 px-2 text-center text-head">No</td><td class="py-3 px-2 text-center text-head">Yes</td></tr></tbody></table></div></details>
+  </div></section>
+
+  <!-- Testimonials -->
+  <section class="py-24" id="testimonials">
+    <div class="wrap">
+      <div class="text-center mb-14"><h2 class="text-3xl sm:text-4xl font-medium mb-4">Trusted by Happy Customers</h2>
+        <p>These are the stories of our customers who joined us with great pleasure when using this crazy feature.</p></div>
+      <div class="swiper testimonialSwiper"><div class="swiper-wrapper"></div></div>
+      <div class="flex justify-between items-center mt-10">
+        <div class="swiper-pagination !static !w-auto"></div>
+        <div class="flex gap-4">
+          <button class="t-prev size-13 grid place-items-center rounded-full border-2 border-primary-500" aria-label="Previous"><img src="assets/images/arrow-left.png" alt="" class="size-5"></button>
+          <button class="t-next size-13 grid place-items-center rounded-full bg-primary-500" aria-label="Next"><img src="assets/images/arrow-right.png" alt="" class="size-5"></button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Pricing Section -->
-  <section class="bg-gray-50">
-  <div class="section-container" id="pricing">
-    <!-- Section header -->
-    <div class="text-center mb-16">
-      <h2 class="text-5xl font-bold text-gray-900 mb-4">Choose Your Plan</h2>
-      <p class="text-gray-800 text-lg font-medium">Let's choose the package that is best for you and explore it happily and cheerfully.</p>
-    </div>
-
-    <!-- Pricing Cards Container -->
-    <div class="grid md:grid-cols-3 grid-cols-1 max-w-6xl mx-auto gap-8">
-
-      <!-- Free Plan -->
-      <div class="bg-white p-8 rounded-2xl border-2 border-gray-200 flex flex-col items-center hover:border-red-600 transition duration-300 hover:scale-110"data-aos="fade-up">
-        <img src="assets/images/box.png" alt="gift box image" class="w-32 mb-8">
-        <h3 class="text-2xl font-bold text-gray-900 mb-8">Free Plan</h3>
-        <ul class="space-y-4 mb-8 flex-grow">
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Unlimited Bandwidth</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Encrypted Connection</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>No Traffic Logs</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Work on All Devices</span></li>
-        </ul>
-        <div class="text-center space-y-4">
-          <div class="font-bold text-lg text-gray-900">Free</div>
-          <button class="border-2 border-red-500 px-16 py-2 rounded-full hover:bg-red-600 hover:text-white transition duration-300 text-lg font-medium">Select</button>
-        </div>
-      </div>
-
-      <!-- Standard Plan -->
-      <div class="bg-white p-8 rounded-2xl border-2 border-gray-200 flex flex-col items-center hover:border-red-600 transition duration-300 hover:scale-110"data-aos="fade-up">
-        <img src="assets/images/box.png" alt="gift box image" class="w-32 mb-8">
-        <h3 class="text-2xl font-bold text-gray-900 mb-8">Standard Plan</h3>
-        <ul class="space-y-4 mb-8 flex-grow">
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Unlimited Bandwidth</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Encrypted Connection</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>No Traffic Logs</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Work on All Devices</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Connect Anywhere</span></li>
-        </ul>
-        <div class="text-center space-y-4">
-          <div class="font-bold text-lg text-gray-900">$9.99/month</div>
-          <button class="border-2 border-red-500 px-16 py-2 rounded-full hover:bg-red-600 hover:text-white transition duration-300 text-lg font-medium">Select</button>
-        </div>
-      </div>
-
-      <!-- Premium Plan -->
-      <div class="bg-white p-8 rounded-2xl border-2 border-gray-200 flex flex-col items-center hover:border-red-600 transition duration-300 hover:scale-110"data-aos="fade-up">
-        <img src="assets/images/box.png" alt="gift box image" class="w-32 mb-8">
-        <h3 class="text-2xl font-bold text-gray-900 mb-8">Premium Plan</h3>
-        <ul class="space-y-4 mb-8 flex-grow">
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Unlimited Bandwidth</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Encrypted Connection</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>No Traffic Logs</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Work on All Devices</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Connect Anywhere</span></li>
-          <li class="flex items-center gap-3 text-gray-900 text-lg font-medium"><img src="assets/images/right tick.jpg" class="w-5 h-5"><span>Get New Features</span></li>
-        </ul>
-        <div class="text-center space-y-4">
-          <div class="font-bold text-lg text-gray-900">$19.99/month</div>
-          <button class="border-2 border-red-500 px-16 py-2 rounded-full hover:bg-red-600 hover:text-white transition duration-300 text-lg font-medium">Select</button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-  <!-- Global Network Section -->
-  <section class="section-container">
-    <div class="text-center mb-16">
-      <h2 class="text-5xl font-bold text-gray-900 mb-4 md:w-1/3 mx-auto">Huge Global Network of Fast VPN</h2>
-      <p class="text-gray-800 text-lg font-medium">See LaslesVPN everywhere to make it easier for you when you move Locations.</p>
-    </div>
-
-    <div class="mb-16">
-      <img src="assets/images/map.png" alt="Global Map image" class="w-full">
-    </div>
-
-    <div class="flex flex-wrap justify-center gap-12 opacity-75">
-      <img src="assets/images/netflix.png" alt="" class="h-12 grayscale hover:grayscale-0 transition duration-300">
-      <img src="assets/images/reddit.png" alt="" class="h-12 grayscale hover:grayscale-0 transition duration-300">
-      <img src="assets/images/amazon.png" alt="" class="h-12 grayscale hover:grayscale-0 transition duration-300">
-      <img src="assets/images/discord.png" alt="" class="h-12 grayscale hover:grayscale-0 transition duration-300">
-      <img src="assets/images/spotify.png" alt="" class="h-12 grayscale hover:grayscale-0 transition duration-300">
-    </div>
+  <!-- Help -->
+  <section class="wrap pb-24 grid md:grid-cols-[1fr_1.6fr] gap-10" id="help">
+    <h2 class="text-3xl sm:text-4xl font-medium leading-tight">Questions people ask</h2>
+    <div class="space-y-4"><details class="border border-line bg-panel rounded-xl px-6 py-4"><summary class="flex justify-between gap-4 list-none text-lg font-medium text-head">What does a VPN do?<span class="text-primary-500 transition text-2xl leading-none" aria-hidden="true">+</span></summary><p class="pt-3 leading-relaxed">It sends your internet traffic through an encrypted tunnel to a server you choose. Websites see the address of that server instead of yours.</p></details><details class="border border-line bg-panel rounded-xl px-6 py-4"><summary class="flex justify-between gap-4 list-none text-lg font-medium text-head">Can I use it on my phone and laptop?<span class="text-primary-500 transition text-2xl leading-none" aria-hidden="true">+</span></summary><p class="pt-3 leading-relaxed">Yes. Every plan, including the free one, works on all devices.</p></details><details class="border border-line bg-panel rounded-xl px-6 py-4"><summary class="flex justify-between gap-4 list-none text-lg font-medium text-head">Which location should I pick?<span class="text-primary-500 transition text-2xl leading-none" aria-hidden="true">+</span></summary><p class="pt-3 leading-relaxed">A nearby server usually has the lowest ping. Press “Use the fastest server” in the Locations section, or choose the country you need.</p></details><details class="border border-line bg-panel rounded-xl px-6 py-4"><summary class="flex justify-between gap-4 list-none text-lg font-medium text-head">How does yearly billing work?<span class="text-primary-500 transition text-2xl leading-none" aria-hidden="true">+</span></summary><p class="pt-3 leading-relaxed">You pay once for twelve months and the monthly price is 20% lower.</p></details></div>
   </section>
 
-<!--testimonial section-->
- <section class="section-container" id="testimonials">
-    <div class="text-center mb-16">
-      <h2 class="text-5xl font-bold text-gray-900 mb-4 md:w-2/4 mx-auto"> Trusted by thousands of Happy Customers</h2>
-      <p class="text-gray-800 text-lg font-medium">These are the stories of our customers who joined us with great pleasure when using this crazy feature.</p>
+  <!-- Subscribe -->
+  <section class="wrap pb-24" id="subscribe">
+    <div class="bg-panel border border-line rounded-xl shadow-lg p-8 md:p-14 grid md:grid-cols-2 items-center gap-8" data-aos>
+      <div><h2 class="text-3xl font-medium mb-3">Subscribe Now for Get Special Features!</h2><p>Let's subscribe with us and find the fun.</p></div>
+      <form id="subscribe-form"><div class="flex flex-col sm:flex-row gap-3">
+        <input class="field" type="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button class="btn whitespace-nowrap">Subscribe Now</button></div>
+        <p id="subscribe-note" role="status" class="mt-3 min-h-6"></p></form>
     </div>
-    <!--- testimonial Slide-->
- 
- 
- 
-     <!-- Testimonials Slider -->
-        <div class="swiper testimonialSwiper">
-            <div class="swiper-wrapper">
-                <!-- Testimonials will be inserted here by JavaScript -->
-            </div>
+  </section>
+  </main>
 
-            <!-- Navigation Controls -->
-            <div class="flex justify-between items-center mt-12">
-                <!-- Pagination Dots -->
-                <div class="swiper-pagination !relative !bottom-0 !w-auto">
-                    
-                </div>
-                
-                <!-- Navigation Arrows -->
-                <div class="flex sm:!flex lg:!flex xl:!flex gap-4">
-                    <div class="swiper-button-prev !static !w-[60px] !h-[60px] flex items-center justify-center rounded-full border-2 border-[#F53855] text-[#F53855] hover:bg-red-200 hover:text-white transition-all after:!content-['']">
-                       <img src="assets/images/arrow-left.png" alt="arrow-left" class="w-6 h-6">
-                    </div>
-                    <div class="swiper-button-next !static !w-[60px] !h-[60px] flex items-center justify-center rounded-full bg-[#F53855] text-white hover:opacity-90 transition-all after:!content-['']">
-                        <img src="assets/images/arrow-right.png" alt="arrow-right" class="w-6 h-6">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- Footer -->
+  <footer class="bg-soft border-t border-line">
+    <div class="wrap py-14 flex flex-col md:flex-row justify-between gap-10">
+      <div class="max-w-sm"><a href="#home" class="flex items-center gap-2 text-2xl text-head mb-4"><img src="assets/images/logo.png" alt="" class="h-8"><span>Lasles<b>VPN</b></span></a><p>LaslesVPN is a private virtual network that has unique features and has high security.</p></div>
+      <ul class="grid grid-cols-2 gap-x-14 text-head content-start"><li><a href="#features" class="block py-2 hover:text-primary-500">Features</a></li><li><a href="#locations" class="block py-2 hover:text-primary-500">Locations</a></li><li><a href="#pricing" class="block py-2 hover:text-primary-500">Pricing</a></li><li><a href="#testimonials" class="block py-2 hover:text-primary-500">Testimonials</a></li><li><a href="#help" class="block py-2 hover:text-primary-500">Help</a></li></ul>
+    </div>
+    <p class="wrap pb-10 text-sm">Built by Daljit Kaur. This is a design project, not a real VPN service, and the reviews are sample text.</p>
+  </footer>
 
-<!-- Subscribe Section -->
-    <section class="max-w-[1440px] container mx-auto px-4 py-16" id="subscribe">
-        <div class="bg-white rounded-xl shadow-lg lg:p-16 md:p-12 p-8 hover:shadow-2xl transition-all duration-500" data-aos="fade-up">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
-                <!-- Left Content -->
-                <div>
-                    <h2 class="lg:text-4xl md:text-3xl text-2xl font-bold text-[#0B132A] mb-5">
-                        Subscribe Now for<br>
-                        Get Special Features!
-                    </h2>
-                    <p class="text-[#4F5665]">
-                        Let's subscribe with us and find the fun.
-                    </p>
-                </div>
+  <!-- Sign in / sign up: the form is filled in by src/js/account.js -->
+  <dialog id="account" aria-labelledby="account-title" class="bg-panel text-body rounded-2xl w-[min(92vw,430px)] p-0"><div id="account-body" class="p-8"></div></dialog>
 
-                <!-- Right Content -->
-                <div>
-                    <button class="bg-[#F53855] text-white lg:px-16 lg:py-4 md:px-12 md:py-3 px-8 py-2 rounded-xl hover:opacity-90 transition-all duration-300 shadow-xl hover:shadow-2xl">
-                        Subscribe Now
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-[#F8F8F8]">
-        <div class="max-w-[1440px] container mx-auto px-4 py-24">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-                <!-- Brand Column -->
-                <div class="lg:col-span-1">
-                    <div class="flex items-center gap-2 mb-5">
-                        <img src="assets/images/logo.png" alt="LaslesVPN" class="h-8">
-                        <span class="text-xl font-bold">LaslesVPN</span>
-                    </div>
-                    <p class="text-[#4F5665] mb-8">
-                        LaslesVPN is a private virtual network that has unique features and has high security.
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="#" class="p-2 rounded-full bg-red-500 shadow-md hover:shadow-lg transition-all hover:-translate-y-1 duration-300">
-                            <img src="assets/images/facebook.png" alt="Facebook" class="w-4 h-4">
-                        </a>
-                        <a href="#" class="p-2 rounded-full bg-red-500 shadow-md hover:shadow-lg transition-all hover:-translate-y-1 duration-300">
-                            <img src="assets/images/twitter.png" alt="Twitter" class="w-4 h-4">
-                        </a>
-                        <a href="#" class="p-2 rounded-full bg-red-500 shadow-md hover:shadow-lg transition-all hover:-translate-y-1 duration-300">
-                            <img src="assets/images/instagram.png" alt="Instagram" class="w-4 h-4">
-                        </a>
-                    </div>
-                    <p class="text-[#AFB5C0] mt-8">©2020LaslesVPN</p>
-                </div>
-
-                <!-- Product Column -->
-                <div>
-                    <h3 class="font-medium text-lg mb-6">Product</h3>
-                    <ul class="space-y-4 text-[#4F5665]">
-                        <li><a href="#" class="hover:text-[#F53855]">Download</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Pricing</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Locations</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Server</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Countries</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Blog</a></li>
-                    </ul>
-                </div>
-
-                <!-- Engage Column -->
-                <div>
-                    <h3 class="font-medium text-lg mb-6">Engage</h3>
-                    <ul class="space-y-4 text-[#4F5665]">
-                        <li><a href="#" class="hover:text-[#F53855]">LaslesVPN </a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">FAQ</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Tutorials</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">About Us</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Privacy Policy</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Terms of Service</a></li>
-                    </ul>
-                </div>
-
-                <!-- Earn Money Column -->
-                <div>
-                    <h3 class="font-medium text-lg mb-6">Earn Money</h3>
-                    <ul class="space-y-4 text-[#4F5665]">
-                        <li><a href="#" class="hover:text-[#F53855]">Affiliate</a></li>
-                        <li><a href="#" class="hover:text-[#F53855]">Become Partner</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- AOS Script -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init({
-        duration: 500,
-        once: true
-      });
-    </script>
-    
-
-
-<!--js script-->
-<script src="src/js/app.js"></script>
-
+  <script src="src/dist/app.js"></script>
 </body>
-
 </html>
